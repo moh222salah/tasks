@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NDS Operations Overview</title>
 <meta name="description" content="Overview dashboard for NDS Enterprise Teams and Operations Management, a Frappe v16 app where task ownership moves only when the receiver accepts.">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){var d=document.documentElement,th="auto",lg=null;
+try{th=localStorage.getItem("nds-ov-theme")||"auto";lg=localStorage.getItem("nds-ov-lang")}catch(e){}
+if(!lg)lg=(navigator.language||"en").toLowerCase().indexOf("ar")===0?"ar":"en";
+if(th==="light"||th==="dark")d.setAttribute("data-theme",th);
+d.lang=lg;d.dir=lg==="ar"?"rtl":"ltr"})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
@@ -16,12 +24,14 @@
 	--rail:#0A2342;--rail-ink:#c9d6ea;
 	--shadow:0 1px 2px rgba(10,35,66,.06),0 8px 24px -12px rgba(10,35,66,.18);
 	--r:14px;
+	color-scheme:light;
 }
 :root[data-theme="dark"]{
 	--bg:#07142a;--surface:#0e2142;--ink:#e8eef9;--mute:#98a9c4;--line:#1f3560;
 	--ok:#4cc38a;--okbg:#0f3a2a;--bad:#ff8a80;--badbg:#42191a;--warn:#f2c14e;--warnbg:#3b2f0c;--info:#8bb8f2;--infobg:#12315c;
 	--rail:#050e1d;--rail-ink:#9fb2d2;--gold-d:#D4AF37;
 	--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+	color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
 	:root:not([data-theme="light"]){
@@ -29,9 +39,15 @@
 		--ok:#4cc38a;--okbg:#0f3a2a;--bad:#ff8a80;--badbg:#42191a;--warn:#f2c14e;--warnbg:#3b2f0c;--info:#8bb8f2;--infobg:#12315c;
 		--rail:#050e1d;--rail-ink:#9fb2d2;--gold-d:#D4AF37;
 		--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+		color-scheme:dark;
 	}
 }
 *{box-sizing:border-box}
+:root[lang="ar"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,"Segoe UI",Tahoma,sans-serif}
+:root[lang="ar"] h1,:root[lang="ar"] h2,:root[lang="ar"] h3{letter-spacing:0;line-height:1.4}
+:root[lang="ar"] body{line-height:1.75}
+:root[lang="ar"] .token{font-size:9px}
+.lane,.chain ol,.num{direction:ltr}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--royal)}
@@ -54,6 +70,7 @@ p{margin:0}
 .rail nav a svg{width:17px;height:17px;flex:none;opacity:.85}
 .rail nav a:hover{background:rgba(255,255,255,.07);color:#fff}
 .rail nav a.on{background:rgba(212,175,55,.16);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+:root[dir="rtl"] .rail nav a.on{box-shadow:inset -3px 0 0 var(--gold)}
 .rail .foot{margin-top:auto;font-size:12px;color:var(--rail-ink);padding:0 6px}
 .rail .foot b{color:#fff;font-weight:500}
 .main{min-width:0}
@@ -131,15 +148,15 @@ section:first-child{margin-top:0}
 /* lifecycle */
 .life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
 .steps{display:grid;gap:6px;padding:12px;grid-template-columns:1fr 1fr}
-.step{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;transition:border-color .15s,background .15s,transform .12s}
+.step{text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;transition:border-color .15s,background .15s,transform .12s}
 .step:hover{border-color:var(--royal)}
 .step[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .step .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--line);color:var(--ink)}
 .step[aria-selected="true"] .n{background:var(--gold);color:#241a00}
-.step .gate{margin-left:auto;font-size:11px;color:var(--gold-d)}
+.step .gate{margin-inline-start:auto;font-size:11px;color:var(--gold-d)}
 .detail{padding:22px;display:flex;flex-direction:column;gap:10px}
 .detail h3{font-size:19px}
-.detail ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+.detail ul{margin:4px 0 0;padding-inline-start:18px;color:var(--mute)}
 .detail .rule{margin-top:auto;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:13.5px}
 
 /* chain */
@@ -172,13 +189,13 @@ section:first-child{margin-top:0}
 .bar{display:grid;grid-template-columns:150px 1fr 28px;gap:10px;align-items:center;font-size:13px}
 .bar i{display:block;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
 .bar i u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--royal),var(--gold));border-radius:6px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:end;font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
 
 /* status table */
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl td:first-child{min-width:150px}
-.tbl th,.tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th,.tbl td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl th{font-size:12.5px;color:var(--mute);font-weight:600}
 .tbl tr:last-child td{border-bottom:0}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -192,7 +209,7 @@ section:first-child{margin-top:0}
 .role span{font-size:13px;color:var(--mute)}
 .reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rep{padding:0}
-.rep button{width:100%;text-align:left;background:none;border:0;padding:11px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:500;font-size:14px}
+.rep button{width:100%;text-align:start;background:none;border:0;padding:11px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:500;font-size:14px}
 .rep p{display:none;padding:0 14px 12px;color:var(--mute);font-size:13px}
 .rep.open p{display:block}
 .rep button svg{width:14px;height:14px;transition:transform .2s;flex:none}
@@ -206,7 +223,7 @@ section:first-child{margin-top:0}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.gal button{padding:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden;text-align:left;box-shadow:var(--shadow);transition:transform .2s}
+.gal button{padding:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden;text-align:start;box-shadow:var(--shadow);transition:transform .2s}
 .gal button:hover{transform:translateY(-3px)}
 .gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--line)}
 .gal span{display:block;padding:8px 12px;font-size:13px;font-weight:500}
@@ -221,6 +238,12 @@ dialog form{display:flex;justify-content:space-between;align-items:center;paddin
 .safe span{color:var(--mute);font-size:13.5px}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+.ledger li time,.ledger code{direction:ltr;unicode-bidi:isolate}
+:root[dir="rtl"] .rep button svg{transform:scaleX(-1)}
+:root[dir="rtl"] .rep.open button svg{transform:rotate(90deg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 12px;font-size:14px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.life,.two{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
 	.shell{grid-template-columns:1fr}
@@ -242,7 +265,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 	.ledger li{grid-template-columns:56px 1fr}
 	.ledger li code{grid-column:2}
 }
-@media (max-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.top .btn span{display:none}}
+@media (max-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.top .btn .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){
 	*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
@@ -273,8 +296,9 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="main">
 <header class="top">
 	<div class="ttl">Overview <span>/ NDS Enterprise Teams and Operations Management</span></div>
-	<button class="btn" id="theme" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg><span>Theme</span></button>
-	<a class="btn gold" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg><span>Open live simulation</span></a>
+	<div class="seg" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="true" lang="en">EN</button><button type="button" id="l-ar" aria-pressed="false" lang="ar">عربي</button></div>
+	<button class="btn" id="theme" type="button"><svg id="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"></svg><span class="lbl" id="tl">Theme</span></button>
+	<a class="btn gold" id="sim" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg><span class="lbl">Open live simulation</span></a>
 </header>
 
 <div class="wrap">
@@ -412,23 +436,91 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* theme */
 var root=document.documentElement;
-try{var t=localStorage.getItem("nds-ov-theme");if(t)root.setAttribute("data-theme",t)}catch(e){}
+var L=root.lang==="ar"?"ar":"en";
+
+/* ---------- Arabic dictionary (technical terms stay in English) ---------- */
+var AR={
+"NDS Operations":"عمليات NDS","Teams and handover":"الفرق وتسليم المهام",
+"Live handover":"التسليم المباشر","Verified numbers":"أرقام موثّقة","Lifecycle":"دورة التسليم","Data model":"نموذج البيانات","Scenarios":"السيناريوهات","Tests and status":"الاختبارات والحالة","Roles and reports":"الأدوار والتقارير","Fair KPIs":"مؤشرات أداء عادلة","Screens":"الشاشات","Safety":"الأمان",
+"Nothing installed on a production site.":"لم يُثبَّت شيء على أي موقع إنتاج.",
+"Overview":"نظرة عامة","/ NDS Enterprise Teams and Operations Management":"/ إدارة الفرق والعمليات المؤسسية NDS",
+"Open live simulation":"افتح المحاكاة الحية",
+"Ownership moves when the receiver accepts, not when the sender clicks send.":"تنتقل المسؤولية عندما يقبل المستلم، لا عندما يضغط المرسل «إرسال».",
+"Try it. Send the handover, then press accept as the sender and watch the system refuse. The gold token is the responsibility for the task.":"جرّب بنفسك. أرسل التسليم، ثم اضغط «قبول» بصفتك المرسل وشاهد النظام يرفض. الرمز الذهبي هو المسؤولية عن المهمة.",
+"Marketing · sender":"التسويق · المرسل","Technology · receiver":"التقنية · المستلم","own":"مالك","Sara":"سارة","Omar":"عمر","S":"س","O":"ع",
+"Ownership ledger":"سجل المسؤولية","(append-only, nothing recorded yet)":"(للإضافة فقط، لا شيء مسجّل بعد)",
+"Names and times in this panel are demo labels. The same rules run for real in the Frappe app and in the full simulation. The fingerprint here is computed in your browser; the app stores a SHA-256 of the submitted snapshot.":"الأسماء والأوقات في هذه اللوحة للتوضيح فقط. القواعد نفسها تعمل فعليًا في تطبيق Frappe وفي المحاكاة الكاملة. البصمة هنا تُحسب في متصفحك، أما التطبيق فيحفظ SHA-256 للنسخة المرسلة.",
+"Counted from the repository and the test runs on an isolated bench. Nothing here is sample business data.":"محسوبة من المستودع ونتائج الاختبارات على بيئة معزولة. لا توجد هنا بيانات أعمال تجريبية.",
+"passing tests, fresh site":"اختبار ناجح على موقع جديد","scenarios passing in the simulation":"سيناريوهات ناجحة في المحاكاة","DocTypes":"DocTypes","reports":"تقارير","custom roles":"أدوار مخصصة","core files edited":"ملفات core معدّلة",
+"Eight stages, three decisions":"ثماني مراحل وثلاثة قرارات","Select a stage to see what the system checks there. Execution status and handover status are separate fields on purpose.":"اختر مرحلة لترى ما يتحقق منه النظام فيها. حالة التنفيذ وحالة التسليم حقلان منفصلان عن قصد.",
+"One chain from company to result":"سلسلة واحدة من الشركة إلى النتيجة","Existing Employee, Department, Company, Project and Task records are reused. Nothing is duplicated.":"نعيد استخدام سجلات Employee وDepartment وCompany وProject وTask الموجودة. لا شيء يتكرر.",
+"Company":"الشركة","Department":"القسم","Team":"الفريق","Employee":"الموظف","Project":"المشروع","Task":"المهمة","Handover":"التسليم","Acceptance":"القبول","Results":"النتائج","ERPNext":"ERPNext","Review + ledger":"مراجعة + سجل","Reports, KPIs":"تقارير ومؤشرات",
+"The ten required scenarios":"السيناريوهات العشرة المطلوبة","All ten run and pass in the browser simulation. The Frappe app's tests cover the same rules on the backend (see the next section).":"تعمل السيناريوهات العشرة وتنجح في محاكاة المتصفح. واختبارات تطبيق Frappe تغطي القواعد نفسها في الـ backend (انظر القسم التالي).",
+"Tests and status":"الاختبارات والحالة","The app suite passes on two sites, including a fresh install of ERPNext plus this app.":"تنجح حزمة اختبارات التطبيق على موقعين، منهما تثبيت جديد من ERPNext مع هذا التطبيق.",
+"Reading the evidence":"قراءة الأدلة",
+"Concurrency tests use separate database connections: double accept, accept against withdraw, and two submits. Permission tests run against the backend, so hiding a button never counts as protection.":"اختبارات التزامن تستخدم اتصالات قاعدة بيانات منفصلة: قبول مزدوج، وقبول في مواجهة سحب، وإرسالان معًا. واختبارات الصلاحيات تعمل على الـ backend، فإخفاء زر لا يُحسب حماية.",
+"With 305 handovers the query count stayed flat and each screen answered in under 0.02 s. That is a local database and one user, not production hardware.":"مع 305 عملية تسليم بقي عدد الاستعلامات ثابتًا وأجابت كل شاشة في أقل من 0.02 ث. هذه قاعدة بيانات محلية ومستخدم واحد، لا عتاد إنتاج.",
+"All":"الكل","Pass":"ناجح","Not run":"لم يُشغَّل","Not implemented":"غير منفّذ","Blocked":"موقوف","Area":"المجال","Status":"الحالة","Evidence and limits":"الدليل والحدود",
+"Roles and reports":"الأدوار والتقارير","Ten roles ship with the app. System Administrator and Employee come from Frappe and are reused.":"يأتي التطبيق بعشرة أدوار. أما System Administrator وEmployee فهما من Frappe ونعيد استخدامهما.","Fourteen reports":"أربعة عشر تقريرًا",
+"Fair KPI rules":"قواعد مؤشرات الأداء العادلة","Performance is not a task count. These rules are covered by tests.":"الأداء ليس عدد مهام. هذه القواعد مغطاة باختبارات.",
+"Waiting is not lateness":"الانتظار ليس تأخيرًا","A task is not counted overdue while its handover waits on the receiver.":"لا تُحتسب المهمة متأخرة ما دام تسليمها ينتظر المستلم.",
+"Cancelled work is excluded":"الأعمال الملغاة مستبعدة","Cancelled tasks leave the measures they would distort.":"تخرج المهام الملغاة من المقاييس التي قد تشوّهها.",
+"Reassigning cannot launder a number":"تغيير المسؤول لا يُجمّل رقمًا","Metrics follow the append-only ledger, not the current owner field.":"المقاييس تتبع السجل الذي لا يُعدَّل، لا حقل المالك الحالي.",
+"Every formula is shown":"كل معادلة معروضة","Each indicator says how it is calculated, so a score can be challenged.":"كل مؤشر يوضح كيف يُحسب، فيمكن الاعتراض على أي درجة.",
+"Overload needs context":"الحِمل الزائد يحتاج سياقًا","A heavy load flag needs at least 3 open tasks and more than 1.5 times the team average.":"علامة الحِمل الثقيل تحتاج 3 مهام مفتوحة على الأقل وأكثر من 1.5 ضعف متوسط الفريق.",
+"First-pass acceptance":"القبول من أول مرة","Counts handovers accepted without a rejection or clarification round.":"يحتسب التسليمات المقبولة دون جولة رفض أو توضيح.",
+"Screens from the isolated bench":"شاشات من البيئة المعزولة","Captured from the running Frappe app. Select one to enlarge.":"لقطات من تطبيق Frappe أثناء التشغيل. اختر واحدة لتكبيرها.","Close":"إغلاق",
+"Safety rules":"قواعد الأمان",
+"No core edits":"لا تعديل على الـ core","Only hooks, DocTypes and standard APIs extend ERPNext and Frappe.":"التوسعة تتم عبر hooks وDocTypes وواجهات API القياسية فقط.",
+"No secrets in the repository":"لا أسرار في المستودع","No passwords, tokens or site data are stored here.":"لا كلمات مرور ولا tokens ولا بيانات مواقع هنا.",
+"No unapproved change to a real site":"لا تغيير غير معتمد على موقع حقيقي","Migration, restart, update or deploy needs approval, a backup and a rollback plan.":"الـ migration أو إعادة التشغيل أو التحديث أو النشر تحتاج موافقة ونسخة احتياطية وخطة تراجع.",
+"Other systems stay untouched":"الأنظمة الأخرى لا تُمَس","Existing customizations, employee data and transactions are never modified.":"التخصيصات وبيانات الموظفين والمعاملات الموجودة لا تُعدَّل أبدًا.",
+"One organization. Connected teams. Clear ownership. Measurable results.":"مؤسسة واحدة. فرق مترابطة. مسؤولية واضحة. نتائج قابلة للقياس.",
+"Final report":"التقرير النهائي","Deployment":"النشر","Close":"إغلاق"
+};
+function t(s){return L==="ar"&&AR[s]?AR[s]:s}
+function tt(en,ar){return L==="ar"?ar:en}
+
+/* translate static text nodes once, remember originals */
+var orig=new WeakMap();
+function walk(){
+	var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+		var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest("[data-dyn]"))return NodeFilter.FILTER_REJECT;
+		return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+	var n,list=[];while((n=w.nextNode()))list.push(n);
+	list.forEach(function(n){
+		if(!orig.has(n))orig.set(n,n.nodeValue);
+		var o=orig.get(n),k=o.trim();
+		if(L==="ar"&&AR[k])n.nodeValue=o.replace(k,AR[k]);else n.nodeValue=o;
+	});
+}
+
+/* ---------- theme: auto / light / dark ---------- */
+var ICON={auto:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>'};
+var NAMES={auto:["System theme","الثيم حسب الجهاز"],light:["Light theme","ثيم فاتح"],dark:["Dark theme","ثيم داكن"]};
+var theme="auto";try{theme=localStorage.getItem("nds-ov-theme")||"auto"}catch(e){}
+function applyTheme(){
+	if(theme==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",theme);
+	var dark=theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+	var m=$('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}
+	m.content=dark?"#07142a":"#F5F7FA";
+	$("#ti").innerHTML=ICON[theme];
+	var nm=NAMES[theme][L==="ar"?1:0];$("#tl").textContent=nm;$("#theme").setAttribute("aria-label",nm+(L==="ar"?" — اضغط للتبديل":" — click to change"));
+}
 $("#theme").addEventListener("click",function(){
-	var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-	var nx=cur==="dark"?"light":"dark";
-	root.setAttribute("data-theme",nx);
-	try{localStorage.setItem("nds-ov-theme",nx)}catch(e){}
+	theme={auto:"light",light:"dark",dark:"auto"}[theme];
+	try{localStorage.setItem("nds-ov-theme",theme)}catch(e){}
+	applyTheme();
 });
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 
 /* ---------- handover demo ---------- */
 var STAGES=["Draft","Submitted","Pending acceptance","Accepted"];
-var S={st:"draft",ver:1,owner:"s",hist:[],clar:false,rej:false,tries:0,reqs:{}};
+var STAGES_AR=["مسودة","مُرسَل","بانتظار القبول","مقبول"];
+var S={st:"draft",ver:1,owner:"s",hist:[],clar:false,rej:false,reqs:{}};
 var tok=$("#tok"),env=$("#env"),msg=$("#msg"),acts=$("#acts"),led=$("#led"),lnone=$("#lnone");
 var ps=$("#ps"),pr=$("#pr");
-
 function clock(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2)}
 function fp(str){
 	function fnv(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return ("00000000"+(h>>>0).toString(16)).slice(-8)}
@@ -439,74 +531,54 @@ function fp(str){
 	}
 	return Promise.resolve(fnv(str));
 }
-function log(text,hash){
-	S.hist.push({t:clock(),text:text,hash:hash||""});
-	render();
-}
-function stageIdx(){
-	if(S.st==="draft")return 0;
-	if(S.st==="pending")return 2;
-	if(S.st==="accepted")return 3;
-	return 1;
-}
+var LOG={
+	sub:function(v){return tt("Submitted version "+v+" to Omar","أُرسلت النسخة "+v+" إلى عمر")},
+	self:function(){return tt("Blocked: a sender cannot accept their own handover","محظور: لا يستطيع المرسل قبول تسليمه بنفسه")},
+	retry:function(){return tt("Same request id again: ignored, no second handover created","نفس معرّف الطلب مرة أخرى: تم تجاهله ولم يُنشأ تسليم ثانٍ")},
+	acc:function(){return tt("Accepted by Omar. Owner Sara → Omar","قَبِل عمر. المالك: سارة ← عمر")},
+	rej:function(){return tt("Rejected by Omar: reason required (missing attachments). Owner stays Sara","رفض عمر: السبب إلزامي (مرفقات ناقصة). المالك يبقى سارة")},
+	cla:function(){return tt("Omar requested clarification. Owner stays Sara","طلب عمر توضيحًا. المالك يبقى سارة")}
+};
+function log(k,v,hash){S.hist.push({t:clock(),k:k,v:v,hash:hash||""});render()}
+function stageIdx(){return S.st==="draft"?0:(S.st==="pending"?2:3)}
 function render(){
-	var i=stageIdx();
-	$("#stages").innerHTML=STAGES.map(function(n,k){return '<span class="chip'+(k===i?' cur':(k<i?' done':''))+'">'+n+'</span>'}).join("");
+	var i=stageIdx(),names=L==="ar"?STAGES_AR:STAGES;
+	$("#stages").innerHTML=names.map(function(n,k){return '<span class="chip'+(k===i?' cur':(k<i?' done':''))+'">'+n+'</span>'}).join("");
 	var atR=S.owner==="r";
-	tok.classList.toggle("at-r",atR);
-	tok.classList.toggle("pend",S.st==="pending");
+	tok.classList.toggle("at-r",atR);tok.classList.toggle("pend",S.st==="pending");
 	ps.classList.toggle("has",!atR);pr.classList.toggle("has",atR);
-	var m={
-		draft:S.rej?"Rejected. Responsibility stayed with Sara. Revise the handover and submit again as version "+S.ver+".":(S.clar?"Omar asked for clarification. Responsibility is still Sara's. Answer and resubmit.":"Sara prepares the handover. The token, which is responsibility, is hers."),
-		pending:"Version "+S.ver+" was submitted as a frozen snapshot. Omar must review it. Responsibility is still Sara's.",
-		accepted:"Omar accepted. Only now does responsibility pass to him, recorded in the ledger with the snapshot fingerprint."
-	};
-	msg.textContent=m[S.st];
-	function b(label,fn,cls,dis){var e=document.createElement("button");e.type="button";e.className="btn "+(cls||"");e.textContent=label;e.disabled=!!dis;e.addEventListener("click",fn);return e}
+	var m;
+	if(S.st==="draft")m=S.rej?tt("Rejected. Responsibility stayed with Sara. Revise the handover and submit again as version "+S.ver+".","تم الرفض. بقيت المسؤولية مع سارة. عدّل التسليم وأرسله مجددًا كنسخة "+S.ver+"."):(S.clar?tt("Omar asked for clarification. Responsibility is still Sara's. Answer and resubmit.","طلب عمر توضيحًا. المسؤولية ما زالت مع سارة. أجِب وأعد الإرسال."):tt("Sara prepares the handover. The token, which is responsibility, is hers.","تُعدّ سارة التسليم. الرمز، أي المسؤولية، معها."));
+	else if(S.st==="pending")m=tt("Version "+S.ver+" was submitted as a frozen snapshot. Omar must review it. Responsibility is still Sara's.","أُرسلت النسخة "+S.ver+" كلقطة مجمّدة. على عمر مراجعتها. المسؤولية ما زالت مع سارة.");
+	else m=tt("Omar accepted. Only now does responsibility pass to him, recorded in the ledger with the snapshot fingerprint.","قَبِل عمر. الآن فقط تنتقل المسؤولية إليه، وتُسجَّل في السجل مع بصمة اللقطة.");
+	msg.textContent=m;
+	function b(label,fn,cls){var e=document.createElement("button");e.type="button";e.className="btn "+(cls||"");e.textContent=label;e.addEventListener("click",fn);return e}
 	acts.innerHTML="";
-	if(S.st==="draft"){acts.appendChild(b(S.rej||S.clar?"Resubmit as version "+S.ver:"Submit handover",submit,"gold"))}
+	if(S.st==="draft")acts.appendChild(b(S.rej||S.clar?tt("Resubmit as version "+S.ver,"أعد الإرسال كنسخة "+S.ver):tt("Submit handover","أرسل التسليم"),submit,"gold"));
 	if(S.st==="pending"){
-		acts.appendChild(b("Accept as Omar",accept,"gold"));
-		acts.appendChild(b("Request clarification",clarify));
-		acts.appendChild(b("Reject",reject,"danger"));
-		acts.appendChild(b("Try accepting as Sara",selfAccept));
-		acts.appendChild(b("Retry submit (same request)",retry));
+		acts.appendChild(b(tt("Accept as Omar","اقبل بصفتك عمر"),accept,"gold"));
+		acts.appendChild(b(tt("Request clarification","اطلب توضيحًا"),clarify));
+		acts.appendChild(b(tt("Reject","ارفض"),reject,"danger"));
+		acts.appendChild(b(tt("Try accepting as Sara","جرّب القبول بصفتك سارة"),selfAccept));
+		acts.appendChild(b(tt("Retry submit (same request)","أعد الإرسال (نفس الطلب)"),retry));
 	}
-	if(S.st==="accepted"){acts.appendChild(b("Start over",reset))}
+	if(S.st==="accepted")acts.appendChild(b(tt("Start over","ابدأ من جديد"),reset));
 	lnone.style.display=S.hist.length?"none":"";
-	led.innerHTML=S.hist.map(function(h){return '<li><time>'+h.t+'</time><span>'+h.text+'</span>'+(h.hash?'<code>'+h.hash+'</code>':'')+'</li>'}).join("");
+	led.innerHTML=S.hist.map(function(h){return '<li><time>'+h.t+'</time><span>'+LOG[h.k](h.v)+'</span>'+(h.hash?'<code>'+h.hash+'</code>':'')+'</li>'}).join("");
 }
 function submit(){
-	var key="v"+S.ver;
-	if(S.reqs[key])return;
-	S.reqs[key]=1;
+	var key="v"+S.ver;if(S.reqs[key])return;S.reqs[key]=1;
 	var snap=JSON.stringify({task:"TASK-0042",ver:S.ver,diagnosis:"timeout in webhook",solution:"retry with backoff",result:"verified"});
 	S.st="pending";S.clar=false;S.rej=false;
 	env.classList.add("go");setTimeout(function(){env.classList.remove("go")},1100);
-	fp(snap).then(function(h){log("Submitted version "+S.ver+" to Omar",h)});
-	render();
+	var v=S.ver;fp(snap).then(function(h){log("sub",v,h)});render();
 }
-function retry(){
-	log("Same request id again: ignored, no second handover created");
-}
-function selfAccept(){
-	tok.classList.remove("shake");void tok.offsetWidth;tok.classList.add("shake");
-	log("Blocked: a sender cannot accept their own handover");
-}
-function accept(){
-	S.st="accepted";S.owner="r";
-	log("Accepted by Omar. Owner Sara → Omar");
-}
-function reject(){
-	S.st="draft";S.rej=true;S.ver++;
-	log("Rejected by Omar: reason required (missing attachments). Owner stays Sara");
-}
-function clarify(){
-	S.st="draft";S.clar=true;S.ver++;
-	log("Omar requested clarification. Owner stays Sara");
-}
-function reset(){S={st:"draft",ver:1,owner:"s",hist:[],clar:false,rej:false,tries:0,reqs:{}};render()}
-render();
+function retry(){log("retry")}
+function selfAccept(){tok.classList.remove("shake");void tok.offsetWidth;tok.classList.add("shake");log("self")}
+function accept(){S.st="accepted";S.owner="r";log("acc")}
+function reject(){S.st="draft";S.rej=true;S.ver++;log("rej")}
+function clarify(){S.st="draft";S.clar=true;S.ver++;log("cla")}
+function reset(){S={st:"draft",ver:1,owner:"s",hist:[],clar:false,rej:false,reqs:{}};render()}
 
 /* ---------- count up ---------- */
 function countUp(el){
@@ -514,97 +586,114 @@ function countUp(el){
 	function fin(){el.textContent=of?n+"/"+of:n}
 	if(rm||n===0){fin();return}
 	var t0=null;
-	function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e)+(of&&p<1?"":"");if(p<1)requestAnimationFrame(f);else fin()}
+	function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f);else fin()}
 	requestAnimationFrame(f);
 }
 /* ---------- bars ---------- */
-var AREAS=[["Handover flow",12],["Handover security",9],["Profiles and Kanban",9],["Delegation",7],["Reminders",7],["KPIs",6],["Task reports",6],["Task updates",6],["Dashboard",5],["Reports",5],["Task checklist",5],["Task review",5],["Concurrency",3],["KPI snapshots",3],["Org chart",3],["Org scope",3],["Performance",1]];
-$("#bars").innerHTML='<h3>Tests by area</h3>'+AREAS.map(function(a){return '<div class="bar"><span>'+a[0]+'</span><i><u data-w="'+(a[1]/12*100)+'"></u></i><em>'+a[1]+'</em></div>'}).join("");
-
-/* observe reveal for counts and bars */
+var AREAS=[["Handover flow","تدفق التسليم",12],["Handover security","أمان التسليم",9],["Profiles and Kanban","الملفات الشخصية وKanban",9],["Delegation","التفويض",7],["Reminders","التذكيرات",7],["KPIs","مؤشرات الأداء",6],["Task reports","تقارير المهام",6],["Task updates","تحديثات المهام",6],["Dashboard","لوحة المتابعة",5],["Reports","التقارير",5],["Task checklist","قائمة مهام التنفيذ",5],["Task review","مراجعة المهام",5],["Concurrency","التزامن",3],["KPI snapshots","لقطات المؤشرات",3],["Org chart","الهيكل التنظيمي",3],["Org scope","نطاق الهيكل",3],["Performance","الأداء",1]];
+var barsAnimated=false;
+function drawBars(){
+	$("#bars").innerHTML='<h3>'+tt("Tests by area","الاختبارات حسب المجال")+'</h3>'+AREAS.map(function(a){return '<div class="bar"><span>'+tt(a[0],a[1])+'</span><i><u data-w="'+(a[2]/12*100)+'" style="'+(barsAnimated?"width:"+(a[2]/12*100)+"%":"")+'"></u></i><em class="num">'+a[2]+'</em></div>'}).join("");
+}
+drawBars();
 var seen=new WeakSet();
-var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){
-	if(!e.isIntersecting||seen.has(e.target))return;seen.add(e.target);
-	$$("[data-n]",e.target).forEach(countUp);
-	$$("u[data-w]",e.target).forEach(function(u){u.style.width=u.getAttribute("data-w")+"%"});
-})},{threshold:.25}):null;
-["#numbers","#bars"].forEach(function(s){var el=$(s);if(io)io.observe(el);else{$$("[data-n]",el).forEach(countUp);$$("u[data-w]",el).forEach(function(u){u.style.width=u.getAttribute("data-w")+"%"})}});
+function reveal(el){
+	if(seen.has(el))return;seen.add(el);
+	$$("[data-n]",el).forEach(countUp);
+	if(el.id==="bars"){barsAnimated=true;$$("u[data-w]",el).forEach(function(u){u.style.width=u.getAttribute("data-w")+"%"})}
+}
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)reveal(e.target)})},{threshold:.25}):null;
+["#numbers","#bars"].forEach(function(s){var el=$(s);if(io)io.observe(el);else reveal(el)});
 
 /* ---------- lifecycle ---------- */
 var LIFE=[
-	["Draft","The sender prepares diagnosis, solution, results and attachments.",["Autosaved safely","Sender identity comes from the logged-in user"],"Nothing changes owner while a handover is a draft."],
-	["Ready","Required fields and evidence are checked before sending.",["Diagnosis and result present","Attachments readable by the receiver"],"Incomplete handovers cannot move on."],
-	["Submitted","The sender sends it formally. A frozen snapshot is stored with its SHA-256.",["Snapshot never edited afterwards","Request id makes retries safe"],"Editing the task later does not change what the receiver approved.","gate"],
-	["Pending acceptance","It appears in the receiver's inbox with a notification.",["Reminders and escalation","Delegation only with explicit dates"],"The current owner is unchanged."],
-	["Review","The receiver reads everything and chooses one of three decisions.",["Accept","Reject, with a mandatory reason","Request clarification"],"Only the receiver, or a dated delegate, may decide."],
-	["Accepted","Ownership transfers in one atomic step, guarded by a version counter.",["Ledger row appended, unique per task and sequence","Previous owner kept"],"Two simultaneous accepts: one wins, the other is refused.","gate"],
-	["Execution","The new owner works, posts updates, ticks the checklist and can hand over again.",["Each re-handover is a new record","History is never deleted"],"Execution status is separate from handover status."],
-	["Closure","Results, evidence and a review are required before the task closes.",["Approval by an authorised reviewer","No closing by changing a status by hand"],"Past dates alone never close a task."]
+	["Draft","مسودة","The sender prepares diagnosis, solution, results and attachments.","يجهّز المرسل التشخيص والحل والنتائج والمرفقات.",["Autosaved safely","Sender identity comes from the logged-in user"],["حفظ تلقائي آمن","هوية المرسل تؤخذ من المستخدم المسجَّل"],"Nothing changes owner while a handover is a draft.","لا يتغير المالك ما دام التسليم مسودة."],
+	["Ready","جاهز","Required fields and evidence are checked before sending.","تُفحص الحقول المطلوبة والأدلة قبل الإرسال.",["Diagnosis and result present","Attachments readable by the receiver"],["التشخيص والنتيجة موجودان","المرفقات مقروءة للمستلم"],"Incomplete handovers cannot move on.","التسليم الناقص لا يتقدم."],
+	["Submitted","مُرسَل","The sender sends it formally. A frozen snapshot is stored with its SHA-256.","يرسله المرسل رسميًا. تُحفظ لقطة مجمّدة مع SHA-256 الخاص بها.",["Snapshot never edited afterwards","Request id makes retries safe"],["اللقطة لا تُعدَّل بعد ذلك","معرّف الطلب يجعل إعادة المحاولة آمنة"],"Editing the task later does not change what the receiver approved.","تعديل المهمة لاحقًا لا يغيّر ما وافق عليه المستلم.",1],
+	["Pending acceptance","بانتظار القبول","It appears in the receiver's inbox with a notification.","يظهر في صندوق المستلم مع إشعار.",["Reminders and escalation","Delegation only with explicit dates"],["تذكيرات وتصعيد","التفويض بتواريخ صريحة فقط"],"The current owner is unchanged.","المالك الحالي لا يتغير."],
+	["Review","المراجعة","The receiver reads everything and chooses one of three decisions.","يقرأ المستلم كل شيء ويختار أحد ثلاثة قرارات.",["Accept","Reject, with a mandatory reason","Request clarification"],["قبول","رفض مع سبب إلزامي","طلب توضيح"],"Only the receiver, or a dated delegate, may decide.","القرار للمستلم وحده، أو لمفوَّض بتاريخ محدد."],
+	["Accepted","مقبول","Ownership transfers in one atomic step, guarded by a version counter.","تنتقل المسؤولية في خطوة ذرية واحدة يحرسها عدّاد إصدار.",["Ledger row appended, unique per task and sequence","Previous owner kept"],["يُضاف سطر إلى السجل، فريد لكل مهمة وتسلسل","يُحتفظ بالمالك السابق"],"Two simultaneous accepts: one wins, the other is refused.","قبولان في اللحظة نفسها: ينجح واحد ويُرفض الآخر.",1],
+	["Execution","التنفيذ","The new owner works, posts updates, ticks the checklist and can hand over again.","يعمل المالك الجديد وينشر التحديثات ويستكمل القائمة ويمكنه إعادة التسليم.",["Each re-handover is a new record","History is never deleted"],["كل إعادة تسليم سجل جديد","التاريخ لا يُحذف أبدًا"],"Execution status is separate from handover status.","حالة التنفيذ منفصلة عن حالة التسليم."],
+	["Closure","الإغلاق","Results, evidence and a review are required before the task closes.","تلزم النتائج والأدلة ومراجعة قبل إغلاق المهمة.",["Approval by an authorised reviewer","No closing by changing a status by hand"],["اعتماد من مراجع مخوَّل","لا إغلاق بتغيير الحالة يدويًا"],"Past dates alone never close a task.","مرور الموعد وحده لا يغلق مهمة."]
 ];
-$("#steps").innerHTML=LIFE.map(function(s,i){return '<button class="step" role="tab" aria-selected="'+(i===2?"true":"false")+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span>'+s[0]+(s[4]?'<span class="gate">gate</span>':'')+'</button>'}).join("");
-function showStep(i){
-	$$(".step").forEach(function(b){b.setAttribute("aria-selected",+b.getAttribute("data-i")===i?"true":"false")});
-	var s=LIFE[i];
-	$("#detail").innerHTML='<h3>'+s[0]+'</h3><p style="color:var(--mute)">'+s[1]+'</p><ul>'+s[2].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><div class="rule">'+s[3]+'</div>';
+var curStep=2;
+function drawSteps(){
+	$("#steps").innerHTML=LIFE.map(function(s,i){return '<button class="step" role="tab" aria-selected="'+(i===curStep?"true":"false")+'" data-i="'+i+'"><span class="n num">'+(i+1)+'</span>'+tt(s[0],s[1])+(s[8]?'<span class="gate">'+tt("gate","بوابة")+'</span>':'')+'</button>'}).join("");
+	var s=LIFE[curStep],ls=L==="ar"?s[5]:s[4];
+	$("#detail").innerHTML='<h3>'+tt(s[0],s[1])+'</h3><p style="color:var(--mute)">'+tt(s[2],s[3])+'</p><ul>'+ls.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><div class="rule">'+tt(s[6],s[7])+'</div>';
 }
-$("#steps").addEventListener("click",function(e){var b=e.target.closest(".step");if(b)showStep(+b.getAttribute("data-i"))});
-showStep(2);
+$("#steps").addEventListener("click",function(e){var b=e.target.closest(".step");if(b){curStep=+b.getAttribute("data-i");drawSteps()}});
 
 /* ---------- scenarios ---------- */
 var SC=[
-	["Completed task handed over","Receiver reviews, accepts, ownership moves."],
-	["Rejected handover","Reason required. Owner stays with the sender."],
-	["Clarification requested","Sender answers and resubmits as a new version."],
-	["Marketing to Technology","Context, attachments and history travel with it."],
-	["Re-handover","Every transfer stays in the ledger."],
-	["Technical attachments","Files and links, with access checked."],
-	["Conflicting actions","Double accept: only one succeeds."],
-	["Permissions","An unauthorised accept is refused by the backend."],
-	["Overdue tasks","Shown with the current owner and the wait reason."],
-	["Connection lost","A retry never creates a second handover."]
+	["Completed task handed over","Receiver reviews, accepts, ownership moves.","تسليم مهمة مكتملة","يراجع المستلم ويقبل وتنتقل المسؤولية."],
+	["Rejected handover","Reason required. Owner stays with the sender.","رفض التسليم","السبب إلزامي. يبقى المالك مع المرسل."],
+	["Clarification requested","Sender answers and resubmits as a new version.","طلب توضيح","يجيب المرسل ويعيد الإرسال كنسخة جديدة."],
+	["Marketing to Technology","Context, attachments and history travel with it.","من التسويق إلى التقنية","السياق والمرفقات والتاريخ تنتقل معها."],
+	["Re-handover","Every transfer stays in the ledger.","إعادة التسليم","كل انتقال يبقى في السجل."],
+	["Technical attachments","Files and links, with access checked.","مرفقات فنية","ملفات وروابط مع فحص الصلاحية."],
+	["Conflicting actions","Double accept: only one succeeds.","إجراءات متعارضة","قبول مزدوج: ينجح واحد فقط."],
+	["Permissions","An unauthorised accept is refused by the backend.","الصلاحيات","الـ backend يرفض القبول غير المخوَّل."],
+	["Overdue tasks","Shown with the current owner and the wait reason.","المهام المتأخرة","تُعرض مع المالك الحالي وسبب الانتظار."],
+	["Connection lost","A retry never creates a second handover.","انقطاع الاتصال","إعادة المحاولة لا تنشئ تسليمًا ثانيًا."]
 ];
-$("#scn").innerHTML=SC.map(function(s,i){return '<div class="card sc"><div class="n">'+(i+1)+'</div><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div><span class="tag pass">Pass</span></div>'}).join("");
+function drawScn(){$("#scn").innerHTML=SC.map(function(s,i){return '<div class="card sc"><div class="n num">'+(i+1)+'</div><div><b>'+tt(s[0],s[2])+'</b><span>'+tt(s[1],s[3])+'</span></div><span class="tag pass">'+tt("Pass","ناجح")+'</span></div>'}).join("")}
 
 /* ---------- status table ---------- */
 var ST=[
-	["Handover engine, snapshot, ledger, idempotency","pass","Integration tests on the isolated bench."],
-	["Concurrency","pass","Three real races with separate database connections."],
-	["Permissions and immutability","pass","Backend and controller checks, including for Administrator."],
-	["Team and department scope","pass","Organization scope tests."],
-	["Overview and 14 reports","pass","Tests plus a browser check."],
-	["Delegation of acceptance","pass","Seven tests and the form run in a browser."],
-	["Reminders, escalation, preferences","pass","Seven tests. The scheduler is registered; a real tick has not been observed."],
-	["Task updates, checklist, review","pass","Sixteen tests. Checklist and review dialogs not yet run in a browser."],
-	["Employee and team profiles","pass","Nine tests. The sandbox had few teams to display."],
-	["Kanban, Gantt and Calendar for Task","pass","Native views; the Kanban board is seeded and never overwritten."],
-	["App suite on a fresh site","pass","95 tests on a clean ERPNext plus this app."],
-	["ERPNext Task and Project suites","pass","35 and 36 tests."],
-	["ERPNext Kanban, ToDo and wider suites","nr","Not run."],
-	["Dark mode, Kanban drag, Arabic report screens","nr","Not verified in a browser."],
-	["Self-acceptance exception","no","Not implemented."],
-	["Automatic ledger row on manual reassignment","no","Not implemented."],
-	["Custom e-mail templates","no","Not implemented."],
-	["Separate Team Assignment DocType","no","Not implemented; membership covers it."],
-	["Production audit and installation","blk","Needs explicit approval, a backup and the rollback plan."]
+	["Handover engine, snapshot, ledger, idempotency","محرك التسليم واللقطة والسجل ومنع التكرار","pass","Integration tests on the isolated bench.","اختبارات تكامل على البيئة المعزولة."],
+	["Concurrency","التزامن","pass","Three real races with separate database connections.","ثلاثة سباقات حقيقية باتصالات قاعدة بيانات منفصلة."],
+	["Permissions and immutability","الصلاحيات وعدم قابلية التعديل","pass","Backend and controller checks, including for Administrator.","فحوص في الـ backend والـ controllers تشمل Administrator."],
+	["Team and department scope","نطاق الفريق والقسم","pass","Organization scope tests.","اختبارات نطاق الهيكل."],
+	["Overview and 14 reports","النظرة العامة و14 تقريرًا","pass","Tests plus a browser check.","اختبارات وفحص في المتصفح."],
+	["Delegation of acceptance","تفويض القبول","pass","Seven tests and the form run in a browser.","سبعة اختبارات والنموذج جُرّب في المتصفح."],
+	["Reminders, escalation, preferences","التذكيرات والتصعيد والتفضيلات","pass","Seven tests. The scheduler is registered; a real tick has not been observed.","سبعة اختبارات. المجدوِل مسجَّل ولم تُرصد دورة تشغيل فعلية."],
+	["Task updates, checklist, review","تحديثات المهام والقائمة والمراجعة","pass","Sixteen tests. Checklist and review dialogs not yet run in a browser.","ستة عشر اختبارًا. لم تُجرَّب نوافذ القائمة والمراجعة في المتصفح بعد."],
+	["Employee and team profiles","ملفات الموظفين والفرق","pass","Nine tests. The sandbox had few teams to display.","تسعة اختبارات. لم تتوفر في البيئة التجريبية فرق كثيرة للعرض."],
+	["Kanban, Gantt and Calendar for Task","Kanban وGantt وCalendar للمهام","pass","Native views; the Kanban board is seeded and never overwritten.","عروض أصلية؛ لوحة Kanban تُزرع ولا يُستبدل ما هو موجود."],
+	["App suite on a fresh site","حزمة التطبيق على موقع جديد","pass","95 tests on a clean ERPNext plus this app.","95 اختبارًا على ERPNext نظيف مع هذا التطبيق."],
+	["ERPNext Task and Project suites","حزمتا Task وProject في ERPNext","pass","35 and 36 tests.","35 و36 اختبارًا."],
+	["ERPNext Kanban, ToDo and wider suites","حزم Kanban وToDo وما هو أوسع في ERPNext","nr","Not run.","لم تُشغَّل."],
+	["Dark mode, Kanban drag, Arabic report screens","الوضع الداكن وسحب Kanban وشاشات التقارير بالعربية","nr","Not verified in a browser.","لم يُتحقق منها في المتصفح."],
+	["Self-acceptance exception","استثناء القبول الذاتي","no","Not implemented.","غير منفّذ."],
+	["Automatic ledger row on manual reassignment","سطر سجل تلقائي عند إعادة الإسناد يدويًا","no","Not implemented.","غير منفّذ."],
+	["Custom e-mail templates","قوالب بريد مخصصة","no","Not implemented.","غير منفّذ."],
+	["Separate Team Assignment DocType","DocType منفصل لإسناد الفرق","no","Not implemented; membership covers it.","غير منفّذ؛ عضوية الفريق تغطيه."],
+	["Production audit and installation","فحص الإنتاج والتثبيت عليه","blk","Needs explicit approval, a backup and the rollback plan.","يحتاج موافقة صريحة ونسخة احتياطية وخطة تراجع."]
 ];
-var LBL={pass:"Pass",nr:"Not run",no:"Not implemented",blk:"Blocked"};
-function drawSt(f){
-	$("#st").innerHTML=ST.filter(function(r){return f==="all"||r[1]===f}).map(function(r){return '<tr><td>'+r[0]+'</td><td><span class="tag '+r[1]+'">'+LBL[r[1]]+'</span></td><td>'+r[2]+'</td></tr>'}).join("")||'<tr><td colspan="3">No items with this status.</td></tr>';
+var LBL={pass:["Pass","ناجح"],nr:["Not run","لم يُشغَّل"],no:["Not implemented","غير منفّذ"],blk:["Blocked","موقوف"]};
+var stFilter="all";
+function drawSt(){
+	var rows=ST.filter(function(r){return stFilter==="all"||r[2]===stFilter}).map(function(r){return '<tr><td>'+tt(r[0],r[1])+'</td><td><span class="tag '+r[2]+'">'+tt(LBL[r[2]][0],LBL[r[2]][1])+'</span></td><td>'+tt(r[3],r[4])+'</td></tr>'}).join("");
+	$("#st").innerHTML=rows||'<tr><td colspan="3">'+tt("No items with this status.","لا توجد بنود بهذه الحالة.")+'</td></tr>';
 }
-drawSt("all");
-$("#filters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$("#filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});drawSt(b.getAttribute("data-f"))});
+$("#filters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;stFilter=b.getAttribute("data-f");$$("#filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});drawSt()});
 
-/* ---------- roles ---------- */
-var ROLES=[["Executive Management","Company-wide reports"],["Operations Manager","Operations scope"],["Department Manager","Own department"],["Team Leader","Own team"],["Project Manager","Project delivery"],["Task Sender","Creates handovers"],["Task Executor","Works the task"],["Task Receiver","Accepts or rejects"],["Task Reviewer","Final review"],["Read Only Auditor","Reads, never edits"]];
-$("#roleg").innerHTML=ROLES.map(function(r){return '<div class="card role"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join("");
-var REP=[["Task Handover Register","Every handover with status, sender, receiver and version."],["Handover Acceptance","Accepted handovers and the time to accept."],["Handover Rejection","Rejections by reason category."],["Handover Aging","Open handovers by how long they have waited."],["Tasks Master","All tasks with owner, status and dates."],["Overdue Tasks","Overdue work, current owner, and whether it is waiting on someone."],["Employee Workload","Open tasks and hours per person."],["Employee Productivity","On-time rate, cycle time and first-pass acceptance."],["Department Performance","Delivery and handover quality per department."],["Team Performance","Delivery, SLA and workload balance per team."],["Task Cycle Time","Time from start to completion."],["Rework and Revision","Handovers that came back for changes."],["Project Delivery","Task completion against project plans."],["Management Executive","One page summary for senior management."]];
-$("#repg").innerHTML=REP.map(function(r,i){return '<div class="card rep"><button type="button" aria-expanded="false" data-i="'+i+'">'+r[0]+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></button><p>'+r[1]+'</p></div>'}).join("");
-$("#repg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.parentNode;var o=c.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+/* ---------- roles + reports ---------- */
+var ROLES=[["Executive Management","Company-wide reports","الإدارة التنفيذية","تقارير على مستوى الشركة"],["Operations Manager","Operations scope","مدير العمليات","نطاق العمليات"],["Department Manager","Own department","مدير القسم","قسمه فقط"],["Team Leader","Own team","قائد الفريق","فريقه فقط"],["Project Manager","Project delivery","مدير المشروع","تسليم المشروع"],["Task Sender","Creates handovers","مرسل المهمة","ينشئ التسليمات"],["Task Executor","Works the task","منفّذ المهمة","ينفّذ المهمة"],["Task Receiver","Accepts or rejects","مستلم المهمة","يقبل أو يرفض"],["Task Reviewer","Final review","مراجع المهمة","المراجعة النهائية"],["Read Only Auditor","Reads, never edits","مدقق للقراءة فقط","يقرأ ولا يعدّل"]];
+var REP=[["Task Handover Register","سجل تسليم المهام","Every handover with status, sender, receiver and version.","كل تسليم مع حالته والمرسل والمستلم والنسخة."],["Handover Acceptance","قبول التسليم","Accepted handovers and the time to accept.","التسليمات المقبولة والزمن حتى القبول."],["Handover Rejection","رفض التسليم","Rejections by reason category.","حالات الرفض حسب فئة السبب."],["Handover Aging","تقادم التسليمات","Open handovers by how long they have waited.","التسليمات المفتوحة حسب مدة انتظارها."],["Tasks Master","السجل الرئيسي للمهام","All tasks with owner, status and dates.","كل المهام مع المالك والحالة والتواريخ."],["Overdue Tasks","المهام المتأخرة","Overdue work, current owner, and whether it is waiting on someone.","الأعمال المتأخرة والمالك الحالي وهل تنتظر طرفًا آخر."],["Employee Workload","عبء عمل الموظفين","Open tasks and hours per person.","المهام المفتوحة والساعات لكل شخص."],["Employee Productivity","إنتاجية الموظفين","On-time rate, cycle time and first-pass acceptance.","نسبة الالتزام بالموعد وزمن الدورة والقبول من أول مرة."],["Department Performance","أداء الأقسام","Delivery and handover quality per department.","جودة التسليم والإنجاز لكل قسم."],["Team Performance","أداء الفرق","Delivery, SLA and workload balance per team.","الإنجاز والالتزام بالمستوى المتفق عليه وتوازن الحِمل لكل فريق."],["Task Cycle Time","زمن دورة المهمة","Time from start to completion.","الزمن من البدء إلى الإتمام."],["Rework and Revision","إعادة العمل والمراجعة","Handovers that came back for changes.","التسليمات التي عادت للتعديل."],["Project Delivery","تسليم المشاريع","Task completion against project plans.","إنجاز المهام مقابل خطط المشاريع."],["Management Executive","التقرير التنفيذي للإدارة","One page summary for senior management.","ملخص من صفحة واحدة للإدارة العليا."]];
+var openRep={};
+function drawRoles(){$("#roleg").innerHTML=ROLES.map(function(r){return '<div class="card role"><b>'+tt(r[0],r[2])+'</b><span>'+tt(r[1],r[3])+'</span></div>'}).join("")}
+function drawRep(){$("#repg").innerHTML=REP.map(function(r,i){return '<div class="card rep'+(openRep[i]?" open":"")+'"><button type="button" aria-expanded="'+(openRep[i]?"true":"false")+'" data-i="'+i+'">'+tt(r[0],r[1])+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><p>'+tt(r[2],r[3])+'</p></div>'}).join("")}
+$("#repg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.getAttribute("data-i");openRep[i]=!openRep[i];drawRep()});
 
 /* ---------- gallery ---------- */
-var G=[["handover-center.png","Handover Center"],["handover-form.png","Handover form"],["handover-form-rtl.png","Handover form, Arabic"],["operations-overview.png","Operations overview"],["operations-overview-ar-rtl.png","Operations overview, Arabic"],["report-workload.png","Workload report"]];
-$("#gal").innerHTML=G.map(function(g){return '<button type="button" data-s="docs/screenshots/'+g[0]+'" data-c="'+g[1]+'"><img loading="lazy" src="docs/screenshots/'+g[0]+'" alt="'+g[1]+'"><span>'+g[1]+'</span></button>'}).join("");
+var G=[["handover-center.png","Handover Center","مركز التسليم"],["handover-form.png","Handover form","نموذج التسليم"],["handover-form-rtl.png","Handover form, Arabic","نموذج التسليم بالعربية"],["operations-overview.png","Operations overview","نظرة عامة على العمليات"],["operations-overview-ar-rtl.png","Operations overview, Arabic","نظرة عامة على العمليات بالعربية"],["report-workload.png","Workload report","تقرير عبء العمل"]];
+function drawGal(){$("#gal").innerHTML=G.map(function(g){var c=tt(g[1],g[2]);return '<button type="button" data-s="docs/screenshots/'+g[0]+'" data-c="'+c+'"><img loading="lazy" src="docs/screenshots/'+g[0]+'" alt="'+c+'"><span>'+c+'</span></button>'}).join("")}
 $("#gal").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$("#dimg").src=b.getAttribute("data-s");$("#dimg").alt=b.getAttribute("data-c");$("#dcap").textContent=b.getAttribute("data-c");var d=$("#dlg");if(d.showModal)d.showModal()});
+
+/* ---------- language ---------- */
+function applyLang(){
+	root.lang=L;root.dir=L==="ar"?"rtl":"ltr";
+	document.title=L==="ar"?"نظرة عامة على عمليات NDS":"NDS Operations Overview";
+	$("#l-en").setAttribute("aria-pressed",L==="en");$("#l-ar").setAttribute("aria-pressed",L==="ar");
+	$("#sim").setAttribute("aria-label",t("Open live simulation"));
+	walk();drawBars();drawSteps();drawScn();drawSt();drawRoles();drawRep();drawGal();render();applyTheme();
+	$$("#bars u").forEach(function(u){if(barsAnimated)u.style.width=u.getAttribute("data-w")+"%"});
+}
+function setLang(l){L=l;try{localStorage.setItem("nds-ov-lang",l)}catch(e){}applyLang()}
+$("#l-en").addEventListener("click",function(){setLang("en")});
+$("#l-ar").addEventListener("click",function(){setLang("ar")});
 
 /* ---------- rail active ---------- */
 var links=$$(".rail nav a");
@@ -612,6 +701,7 @@ if("IntersectionObserver" in window){
 	var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
 	$$("section[id]").forEach(function(s){so.observe(s)});
 }
+applyLang();
 })();
 </script>
 </body>

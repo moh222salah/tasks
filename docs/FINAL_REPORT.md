@@ -102,7 +102,8 @@ to that Employee record. Evidence: `test_handover_security.py`, `test_org_scope.
 | Mobile (390 px) | PASS | dashboard, org chart, profile pages and 14 reports: no horizontal scroll |
 | RTL layout | PASS | 17 pages at desktop and mobile with direction forced to RTL, no horizontal scroll (English strings) |
 | Real Arabic session | PASS for the handover form; NOT VERIFIED for the report screens | screenshot `docs/screenshots/handover-form-rtl.png` |
-| Dark mode | NOT VERIFIED | styles use theme variables; not screenshot-checked |
+| Dark mode | PASS for 9 module screens | automated check at 360, 768 and 1366 px, light and dark, LTR and RTL: no horizontal scroll and no text below 4.5:1 contrast on `nds-*` elements after fixing dark-mode contrast (dashboard title, status pills, section label). Kanban drag and the checklist/review dialogs are not covered |
+| Tablet (768 px) | PASS | same matrix as above |
 | Checklist and review dialogs in a browser | NOT VERIFIED | covered by tests only |
 | Drag and drop on the Kanban board | NOT VERIFIED | |
 
@@ -141,4 +142,4 @@ Met with evidence: independent workspace, organization and teams, projects and t
 reject and clarify, ownership moves only on acceptance, responsibility history, attachments, technical records,
 notifications, backend permissions, dashboard on real data, 14 exportable reports, Arabic and English with an RTL layout,
 no core edits, rollback document. Not met or not shown: production audit and deployment (BLOCKED), the wider ERPNext
-regression suites beyond Task and Project (NOT RUN), dark-mode and drag-and-drop checks (NOT VERIFIED), Arabic on every screen (partial).
+regression suites beyond Task and Project (NOT RUN), Kanban drag-and-drop check (NOT VERIFIED), Arabic on every screen (partial).
